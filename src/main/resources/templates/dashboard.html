@@ -22,12 +22,12 @@
             </div>
             <ul class="nav-icons">
                 <li class="nav-add">
-                    <a href="/New">
+                    <button type="button" class="nav-add-btn" onclick="openNewFileModal()">
                         <span class="add-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
                         </span>
                         <span>New File</span>
-                    </a>
+                    </button>
                 </li>
                 <li class="active">
                     <a href="/Dashboard">
@@ -71,5 +71,60 @@
             </div>
         </div>
     </div>
+
+
+    <div id="new-file-overlay" class="file-modal-overlay">
+        <div class="new-file-modal">
+            <span class="new-file-title">New file</span>
+            <input type="text" id="new-file-input" class="new-file-input" value="Untitled document">
+            <div class="new-file-actions">
+                <button type="button" class="modal-text-btn" onclick="closeNewFileModal()">Cancel</button>
+                <button type="button" class="modal-text-btn modal-text-btn-primary" onclick="submitNewFile()">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openNewFileModal() {
+            const overlay = document.getElementById('new-file-overlay');
+            const input = document.getElementById('new-file-input');
+            overlay.classList.add('open');
+            input.value = 'Untitled document';
+            input.focus();
+            input.select();
+        }
+
+        function closeNewFileModal() {
+            document.getElementById('new-file-overlay').classList.remove('open');
+        }
+
+        function submitNewFile() {
+            const name = document.getElementById('new-file-input').value.trim();
+            if (!name) return;
+
+            fetch('/api/Documents', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: name })
+            })
+            .then(res => { //create handle for errors
+                closeNewFileModal();
+                return;
+            })
+            .catch(err => {
+                alert('Could not create the document.');
+                console.error(err);
+            });
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeNewFileModal();
+            }
+            if (e.key === 'Enter' && document.getElementById('new-file-overlay').classList.contains('open')) {
+                submitNewFile();
+            }
+        });
+    </script>
 </body>
 </html>

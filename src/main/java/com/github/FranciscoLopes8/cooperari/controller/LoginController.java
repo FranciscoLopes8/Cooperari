@@ -20,7 +20,7 @@ public class LoginController {
 
     @PostMapping("/Login")
     public String handleLogin(@RequestParam String email, @RequestParam String password, HttpSession session){
-        boolean valid = userService.ValidateCredentials(email, password, session);
+        boolean valid = userService.validateCredentials(email, password, session);
         if (valid)  {
             return "redirect:/Dashboard";
         }
@@ -29,7 +29,7 @@ public class LoginController {
 
     @PostMapping("/Signup")
     public String handleSignup(@RequestParam String name, @RequestParam String email, @RequestParam String password, HttpSession session){
-        boolean valid = userService.CreateAccount(name, email, password, session);
+        boolean valid = userService.createAccount(name, email, password, session);
 
         if (valid) return "redirect:/Dashboard";
         else return "redirect:/Login";

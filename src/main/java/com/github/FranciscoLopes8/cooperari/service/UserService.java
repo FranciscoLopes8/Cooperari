@@ -22,13 +22,10 @@ public class UserService {
     }
 
 
-    public boolean CreateAccount(String name, String email, String password, HttpSession session){
-        User user = new User();
+    public boolean createAccount(String name, String email, String password, HttpSession session){
 
-        user.setName(name);
-        user.setEmail(email);
         String encode = passwordEncoder.encode(password);
-        user.setPassword(encode);
+        User user = new User(name, email, encode);
 
         try {
             userRepository.save(user);
@@ -36,13 +33,13 @@ public class UserService {
             return true;
         }
         catch (Exception e){
-            System.out.println(e);
+            System.out.println(e.getMessage());
         }
 
         return false;
     }
 
-    public boolean ValidateCredentials(String email, String password, HttpSession session){
+    public boolean validateCredentials(String email, String password, HttpSession session){
         Optional<User> userEmail = userRepository.findByEmail(email);
 
         if (userEmail.isEmpty()) return false;
