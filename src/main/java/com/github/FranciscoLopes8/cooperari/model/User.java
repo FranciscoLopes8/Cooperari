@@ -22,9 +22,7 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     private List<Collaborator> collaborations;
 
-    public User(){
-
-    }
+    public User(){}
 
     public User(String name, String email, String password){
         this.name = name;

@@ -4,6 +4,8 @@ import com.github.FranciscoLopes8.cooperari.model.Document;
 import com.github.FranciscoLopes8.cooperari.repository.DocumentRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 
 @Service
 public class DocumentService {
@@ -26,5 +28,9 @@ public class DocumentService {
         }
 
         return false;
+    }
+
+    public Optional<Document> getDocById(long id){
+        return documentRepository.findById(id);
     }
 }

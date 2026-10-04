@@ -29,7 +29,7 @@
                         <span>New File</span>
                     </button>
                 </li>
-                <li class="active">
+                <li>
                     <a href="/Dashboard">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
                         <span>Home</span>
@@ -58,18 +58,111 @@
                 </a>
             </div>
         </div>
-        <div class="main-screen">
-            <div>
-                <span class="greet-text" th:text="'Hi ' + ${userName} + '!'">Hi Name!</span>
+        <div class="doc-page">
+
+            <!-- top bar: breadcrumb + title + actions -->
+            <div class="doc-topbar">
+                <div class="breadcrumb">
+                    <a href="/Dashboard" class="crumb-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+                    </a>
+                    <span class="crumb-sep">›</span>
+                    <a th:if="${document.folder != null}" th:href="@{/Folders}" th:text="${document.folder.name}">Folder</a>
+                    <span th:if="${document.folder != null}" class="crumb-sep">›</span>
+                    <span class="crumb-current" th:text="${document.name}">Document</span>
+                </div>
+
+                <div class="doc-actions">
+                    <button type="button" class="btn-outline" onclick="togglePreview()">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                        Preview
+                    </button>
+                    <button type="button" class="btn-primary" onclick="saveAndClose()">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                        Save &amp; Close
+                    </button>
+                </div>
             </div>
-            <div class="search-bar">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#999" stroke-width="2">
-                    <circle cx="11" cy="11" r="7"/>
-                    <path d="M21 21l-4.35-4.35"/>
-                </svg>
-                <input type="text" placeholder="Search for document">
+
+<!--            <div class="doc-header">-->
+<!--                <h1 class="doc-title" id="doc-title" contenteditable="true" th:text="${document.name}">Document title</h1>-->
+<!--                <span class="doc-meta">-->
+<!--                Last updated <span th:text="${#temporals.format(document.updatedAt, 'MMMM d, yyyy')}">date</span>-->
+<!--                <span class="meta-dot">•</span>-->
+<!--                By <span th:text="${document.folder != null ? document.folder.owner.name : 'you'}">owner</span>-->
+<!--            </span>-->
+<!--            </div>-->
+
+            <div class="doc-editor-card">
+
+                <!-- toolbar -->
+                <div class="doc-toolbar">
+                    <select class="toolbar-size">
+                        <option>12</option>
+                        <option>14</option>
+                        <option selected>16</option>
+                        <option>18</option>
+                        <option>24</option>
+                    </select>
+                    <span class="toolbar-sep"></span>
+                    <button type="button" onclick="format('fontColor')" title="Text color">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16l5-12 5 12M8.5 12h7"/></svg>
+                    </button>
+                    <button type="button" onclick="format('hiliteColor')" title="Highlight">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l6-6 4 4-6 6M3 21l4-1 10-10-3-3L4 17z"/></svg>
+                    </button>
+                    <span class="toolbar-sep"></span>
+                    <button type="button" onclick="format('bold')" title="Bold"><b>B</b></button>
+                    <button type="button" onclick="format('italic')" title="Italic"><i>I</i></button>
+                    <button type="button" onclick="format('underline')" title="Underline"><u>U</u></button>
+                    <button type="button" onclick="format('strikeThrough')" title="Strikethrough"><s>S</s></button>
+                    <span class="toolbar-sep"></span>
+                    <button type="button" onclick="format('justifyLeft')" title="Align left">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h12M3 18h15"/></svg>
+                    </button>
+                    <button type="button" onclick="format('justifyCenter')" title="Align center">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M6 12h12M4 18h16"/></svg>
+                    </button>
+                    <button type="button" onclick="format('justifyRight')" title="Align right">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M9 12h12M6 18h15"/></svg>
+                    </button>
+                    <span class="toolbar-sep"></span>
+                    <button type="button" onclick="format('insertOrderedList')" title="Numbered list">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M4 14h2a1 1 0 010 2H4v2h2"/></svg>
+                    </button>
+                    <button type="button" onclick="format('insertUnorderedList')" title="Bulleted list">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01" stroke-linecap="round"/></svg>
+                    </button>
+                    <span class="toolbar-sep"></span>
+                    <button type="button" onclick="insertImage()" title="Insert image">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                    </button>
+                    <button type="button" title="Upload">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 9l5-5 5 5M12 4v12"/></svg>
+                    </button>
+                    <span class="toolbar-sep"></span>
+                    <button type="button" class="toolbar-tags" title="Tags">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41L13.42 20.6a2 2 0 01-2.83 0L2.5 12.5V3h9.5l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7.5" r="1"/></svg>
+                        Tags
+                    </button>
+                </div>
+
+                <!-- editable content area -->
+                <div id="doc-content" class="doc-content" contenteditable="true">
+                    <h1>Heading 1</h1>
+                    <h2>Heading 2</h2>
+                    <h3>Heading 3</h3>
+                    <h4>Heading 4</h4>
+                    <h5>Heading 5</h5>
+                    <h6>Heading 6</h6>
+                    <p>Start writing...</p>
+                </div>
             </div>
         </div>
+        
+
+<!--        <input type="hidden" id="doc-id" th:value="${document.id}">-->
+
     </div>
 
 </body>

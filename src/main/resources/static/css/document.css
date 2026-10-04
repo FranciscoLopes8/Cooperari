@@ -10,3 +10,214 @@ html, body {
     width: 100vw;
     height: 100vh;
 }
+.doc-page {
+    width: 90vw;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 40px 60px;
+}
+
+.doc-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #555;
+}
+
+.breadcrumb a {
+    color: #555;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: #214F1E;
+}
+
+.crumb-icon {
+    display: flex;
+    align-items: center;
+}
+
+.crumb-sep {
+    color: #ccc;
+}
+
+.crumb-current {
+    color: #333;
+    font-weight: 600;
+}
+
+.doc-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-outline,
+.btn-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 20px;
+    padding: 9px 18px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-outline {
+    background-color: #FFFFFF;
+    border: 1px solid #DDD;
+    color: #333;
+}
+
+.btn-outline:hover {
+    background-color: #F1F3F6;
+}
+
+.btn-primary {
+    background-color: #214F1E;
+    border: none;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1a3f17;
+}
+
+.doc-header {
+    margin-bottom: 18px;
+}
+
+.doc-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    color: #1a1a1a;
+    margin: 0 0 6px;
+    outline: none;
+}
+
+.doc-meta {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #888;
+}
+
+.meta-dot {
+    margin: 0 6px;
+}
+
+.doc-editor-card {
+    background-color: #FFFFFF;
+    border: 1px solid #EDEDED;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.doc-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #EDEDED;
+    background-color: #FAFAFA;
+    flex-wrap: wrap;
+}
+
+.doc-toolbar button {
+    background: none;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+
+.doc-toolbar button:hover {
+    background-color: #EFEFEF;
+    color: #214F1E;
+}
+
+.toolbar-size {
+    border: 1px solid #DDD;
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #333;
+}
+
+.toolbar-sep {
+    width: 1px;
+    height: 20px;
+    background-color: #E0E0E0;
+    margin: 0 4px;
+}
+
+.toolbar-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: auto !important;
+    padding: 0 10px !important;
+}
+
+.doc-content {
+    padding: 28px 32px 60px;
+    height: 75vh;
+    overflow-y: auto;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    font-size: 16px;
+    line-height: 1.6;
+    scrollbar-width: auto;
+    scrollbar-color: #8FA893 #F7F8FA;
+}
+.doc-content {
+    scrollbar-width: thin;
+    scrollbar-color: #8FA893 #F7F8FA;
+}
+.doc-content::-webkit-scrollbar { /* webkit for safari */
+    width: 16px;
+}
+
+.doc-content::-webkit-scrollbar-track {
+    background: #F7F8FA;
+}
+
+.doc-content::-webkit-scrollbar-thumb {
+    background-color: #C5D4C4;
+    border-radius: 10px;
+}
+
+.doc-content::-webkit-scrollbar-thumb:hover {
+    background-color: #8FA893;
+}
+
+.doc-content h1 { font-size: 36px; font-weight: 800; margin: 0 0 4px; color: #1a1a1a; }
+.doc-content h2 { font-size: 28px; font-weight: 800; margin: 0 0 4px; color: #1a1a1a; }
+.doc-content h3 { font-size: 22px; font-weight: 700; margin: 0 0 4px; color: #1a1a1a; }
+.doc-content h4 { font-size: 18px; font-weight: 700; margin: 0 0 4px; color: #1a1a1a; }
+.doc-content h5 { font-size: 16px; font-weight: 700; margin: 0 0 4px; color: #1a1a1a; }
+.doc-content h6 { font-size: 14px; font-weight: 700; margin: 0 0 16px; color: #1a1a1a; }
+
+.doc-content p {
+    margin: 0 0 16px;
+}

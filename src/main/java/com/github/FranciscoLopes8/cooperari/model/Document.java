@@ -38,6 +38,8 @@ public class Document {
     @OneToMany(mappedBy = "document", cascade = CascadeType.ALL)
     private List<Collaborator> collaborators;
 
+    public Document(){}
+
     public Document(String name){
         this.name = name;
         this.createdAt = createdAt.now();
