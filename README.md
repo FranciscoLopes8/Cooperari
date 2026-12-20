@@ -7,7 +7,7 @@ changes as they happen, with concurrent edits merged instead of overwritten.
 *Cooperari* is Latin for "to work together".
 
 > **Status: early development.** Accounts, the dashboard, and creating and opening documents work.
-> Saving document content, permissions and real-time editing are next. See [Roadmap](#roadmap).
+> Saving document content, permissions and real-time editing are next.
 
 ## What works today
 
